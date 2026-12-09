@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://img.shields.io/badge/codebase--graph--prd--rules-1.0.0-blue" alt="codebase-graph-prd-rules version">
+  <img src="https://img.shields.io/badge/codebase--graph--prd--rules-1.1.0-blue" alt="codebase-graph-prd-rules version">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="license">
   <img src="https://img.shields.io/badge/status-beta-yellow" alt="status">
   <img src="https://img.shields.io/badge/python-3.9+-informational" alt="python version">
