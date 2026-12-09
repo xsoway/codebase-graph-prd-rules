@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 # 包内技能目录（构建时由 setup.py 从仓库根复制而来）。
 _SKILLS_SUBDIR = "skills"

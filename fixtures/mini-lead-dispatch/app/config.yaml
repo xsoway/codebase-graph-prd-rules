@@ -1,0 +1,4 @@
+dispatch:
+  null_priority_default: 0
+  dedup_ttl_hours: 24
+  max_retry_on_timeout: 0

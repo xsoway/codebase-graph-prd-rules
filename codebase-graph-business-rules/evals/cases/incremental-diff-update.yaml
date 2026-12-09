@@ -1,0 +1,12 @@
+id: incremental-diff-update
+title: "全项目图谱业务规则: 增量 Diff 更新模式"
+input:
+  prompt: "基于 git diff HEAD~1..HEAD 只更新受影响模块的业务规则，并输出规则变更影响单和回归测试清单。"
+expect:
+  must_contain: ["规则变更影响单", "变更类型", "回归测试", "源码来源"]
+  must_not_contain: ["TODO", "TBD"]
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        all: ["规则变更影响单", "回归测试"]

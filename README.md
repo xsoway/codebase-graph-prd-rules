@@ -8,15 +8,15 @@
 <h1 align="center">codebase-graph-prd-rules</h1>
 
 <p align="center">
-  <strong>Turn code into traceable business rules</strong>
+  <strong>Turn code into traceable, mechanically verified business rules</strong>
 </p>
 
 <p align="center">
-  <a href="./README.zh-CN.md">中文</a>
+  <a href="./README.zh-CN.md">中文</a> · <a href="./CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
-  <b>Graphify first · Source-verified · Non-developer readable · Evaluable</b>
+  <b>Graphify first · Hidden-rules audit · Source-verified · Output quality gate · Incremental Diff</b>
 </p>
 
 ---
@@ -43,12 +43,12 @@
 
 `codebase-graph-prd-rules` is a set of two complementary AI-agent **skills** that turn project source code into detailed, source-traceable **business-rule documents** for non-developers (product, operations, and QA teams).
 
-Both skills share the same methodology and evidence boundary — build a **Graphify** code graph first, use it to locate entry points and call chains, then confirm every rule against the actual source, SQL/XML, and configuration. The graph navigates; the source confirms. Neither skill modifies the business system — analyze and document only.
+Both skills follow a **5-Phase Execution SOP** and strict evidence boundary — build or reuse a **Graphify** code graph (with a documented static-symbol fallback when unavailable), trace multi-language call chains (Java/Spring, Go, TypeScript/Node, Python), audit **6 categories of hidden/implicit rules**, confirm every rule against real source/SQL/config, and pass an automated **Output Quality Gate (`verify_rules_doc.py`)** before delivery. Neither skill modifies the business system — analyze and document only.
 
-The two skills cover different granularity:
+The two skills cover different granularity and hand off seamlessly via shared `<MOD>` codes, `BR-<MOD>-NNN` / `TC-<MOD>-NNN` IDs, and `graphify-out/graph.json`:
 
-- **`codebase-graph-business-rules`** — *whole-project* business rules. Scan an entire project, build the graph, and produce a full integration document: module map, entries, entities/state, data & config, end-to-end flows, per-module rule tables, test scope, and a traceability index.
-- **`codebase-graph-module-rules`** — *single-module* deep dive. Given a feature description or module name, trace one module's rules, sorting/limits/status/flows, and produce a specialized test-focused document.
+- **`codebase-graph-business-rules`** — *whole-project* business rules (auto-sharding for >8-module repos + **Incremental Diff Mode** via `git diff`).
+- **`codebase-graph-module-rules`** — *single-module* deep dive (8-column sorting spec with null/tie-breaker audits, state matrix, concurrency/rollback, bidirectional P0/P1 tests + Incremental Diff Mode).
 
 ---
 
@@ -56,12 +56,12 @@ The two skills cover different granularity:
 
 | Common approach (anti-pattern) | This project |
 |---|---|
-| Rules live only in developer heads or scattered comments | Codified, source-verified rule documents |
-| Sorting described as vague "priority" | Sorting broken into filter vs sort key vs post-filter/termination |
-| No evidence — claims can't be checked | Every rule carries `src/...:line` sources |
-| Graph IR edges mistaken for facts | Graph is *navigation only*; source confirms facts |
-| Static doc passes claimed as verified behavior | Static vs runtime clearly separated and reported |
-| Mixed module flows appended at the end | Same module's branches merged into one section |
+| Rules live only in developer heads or scattered comments | Codified, source-verified rule documents anchored by golden examples |
+| Implicit rules in AOP/DDL/config defaults get missed | Mandatory 6-category **Hidden-Rules Audit Checklist** |
+| Sorting described as vague "priority" | Split into qualification filter vs 8-column sort spec vs runtime control |
+| Hallucinated `file:line` refs or "TODO/omitted" laziness | Mechanical **`verify_rules_doc.py`** gate verifies real files, line bounds, Mermaid & coverage |
+| Graph INFERRED edges or stale comments mistaken for facts | Graph navigates; source confirms; comment-vs-code conflicts explicitly flagged |
+| Full re-scan needed on every small code change | **Incremental Diff Mode** refreshes affected modules and outputs a Rules Changelog |
 
 It solves **5 pain points**:
 
@@ -109,43 +109,50 @@ Both skills analyze and write documents only. They refuse to call real downstrea
 
 ```text
 codebase-graph-prd-rules/
-├── README.md                        # 本说明（英文）
-├── README.zh-CN.md                  # 本说明（中文）
+├── README.md                        # English README
+├── README.zh-CN.md                  # Chinese README
+├── CHANGELOG.md                     # Release & upgrade notes
 ├── LICENSE                          # MIT
-├── .gitignore                       # 排除 macOS/Python/IDE 产物
-├── .gitattributes                   # * text=auto eol=lf
-├── index.html                       # gruvbox-material 黑金项目主页（中英）
-├── pyproject.toml                   # 发布资产包元数据（uv build → sdist/wheel）
-├── setup.py                         # 构建期把两个 Skill 目录复制进包内 skills/
-├── MANIFEST.in                      # sdist 资产清单
-├── Makefile                         # 监管入口：make check / make code-clean
-├── scripts/check_secrets.py         # 发布红线扫描（敏感信息/绝对路径）
-├── src/codebase_graph_prd_rules/    # 资产包 Python 源码（已构建进 wheel）
+├── index.html                       # Bilingual gruvbox-material dark-gold landing page
+├── pyproject.toml · setup.py        # Package metadata & wheel builder (uv build)
+├── MANIFEST.in                      # sdist asset manifest
+├── Makefile                         # make check / test-fixture / code-clean
+├── .github/workflows/ci.yml         # CI: make check + test-fixture (Python 3.9 & 3.12)
+├── scripts/check_secrets.py         # Red-line secret & local-path scanner
+├── src/codebase_graph_prd_rules/    # Installable Python asset package
 │   ├── __init__.py                  # __version__ / skills_dir() / available_skills()
-│   └── verify_skill_package.py      # verify-skill-package 控制台入口
-├── codebase-graph-business-rules/   # 全项目业务规则 Skill
-│   ├── SKILL.md                     # 激活入口
-│   ├── prompts/codebase-graph-business-rules.md
-│   ├── agents/openai.yaml           # 发现元数据
+│   ├── verify_skill_package.py      # `verify-skill-package` CLI entrypoint
+│   └── verify_rules_doc.py          # `verify-rules-doc` CLI entrypoint
+├── fixtures/mini-lead-dispatch/     # End-to-end fixture repo + verified golden doc
+├── codebase-graph-business-rules/   # Whole-project business-rules skill
+│   ├── SKILL.md                     # Lean routing & red-lines
+│   ├── prompts/codebase-graph-business-rules.md  # 5-Phase SOP + Incremental Diff
+│   ├── agents/openai.yaml           # Discovery metadata
 │   ├── references/
-│   │   ├── graphify-and-evidence.md # 建图顺序 + 语义提取 + 证据等级
-│   │   └── document-contract.md     # 文档与测试契约
-│   ├── evals/eval.yaml + cases/     # 3 个回归用例
-│   ├── examples/project-rules-example.md
-│   └── scripts/verify_skill_package.py
-└── codebase-graph-module-rules/     # 单模块规则 Skill
-    ├── SKILL.md                     # 激活入口
-    ├── prompts/codebase-graph-module-rules.md
-    ├── agents/openai.yaml           # 发现元数据
+│   │   ├── graphify-and-evidence.md # Graph SOP + fallback + multi-language mapping
+│   │   ├── hidden-rules-checklist.md# 6-category implicit/hidden rules checklist
+│   │   └── document-contract.md     # Mandatory schemas + >8-module sharding + ledger
+│   ├── evals/eval.yaml + cases/     # 5 regression eval cases
+│   ├── examples/project-rules-example.md  # Full-granularity golden example
+│   └── scripts/
+│       ├── verify_skill_package.py  # Skill package contract & link validator
+│       └── verify_rules_doc.py      # Output document quality gate
+└── codebase-graph-module-rules/     # Single-module deep-dive skill
+    ├── SKILL.md                     # Lean routing & red-lines
+    ├── prompts/codebase-graph-module-rules.md    # 5-Phase SOP + Incremental Diff
+    ├── agents/openai.yaml           # Discovery metadata
     ├── references/
-    │   ├── module-discovery.md      # 术语→候选→链路检索
+    │   ├── module-discovery.md      # Term breakdown + graph reuse/fallback + multi-lang
+    │   ├── hidden-rules-checklist.md# Sorting pitfalls & hidden-rules checklist
     │   └── module-document-contract.md
-    ├── evals/eval.yaml + cases/     # 3 个回归用例
-    ├── examples/module-rules-example.md
-    └── scripts/verify_skill_package.py
+    ├── evals/eval.yaml + cases/     # 5 regression eval cases
+    ├── examples/module-rules-example.md   # Full-granularity golden example
+    └── scripts/
+        ├── verify_skill_package.py  # Skill package validator
+        └── verify_rules_doc.py      # Output document quality gate
 ```
 
-Each skill is a self-contained package: activation entry, full execution spec, discovery metadata, three eval cases, examples, and an executable package validator.
+Each skill is a self-contained package with zero third-party dependencies (Python 3.9+ stdlib only).
 
 ---
 
@@ -153,62 +160,73 @@ Each skill is a self-contained package: activation entry, full execution spec, d
 
 | | `codebase-graph-business-rules` | `codebase-graph-module-rules` |
 |---|---|---|
-| **Scope** | Whole project | One feature / module |
-| **Input** | Project root + source scope | Feature description / module name |
-| **Output** | Full integration doc: module map, entity/state, data & config, flows, per-module rules, test scope, traceability index | Specialized module doc: boundary, relationships, rules/sorting/limits, test matrix |
-| **Merge rule** | Same module across entry/exception/timer flows merged into one section | All main/branch chains of a module merged into one section |
-| **Use when** | "梳理全项目 / 全量功能 / PRD 基线" | "梳理某个模块 / 某条规则" |
-
-The choice rule: use `codebase-graph-module-rules` for one clearly bounded module and `codebase-graph-business-rules` for a whole-project scan with no single-module boundary.
+| **Scope** | Whole project (auto-shards when >8 modules) | One feature / module |
+| **Input** | Project root + source scope (or `git diff`) | Feature description / module name (or `git diff`) |
+| **Output** | Integrated or sharded baseline doc + optional CSV/JSON ledger + Diff Changelog | Deep-dive module doc (8-col sorting, state matrix, P0/P1 tests) + Diff Changelog |
+| **Handoff** | Assigns `<MOD>` codes & `graphify-out/graph.json` | Reuses `<MOD>`, `BR-<MOD>-NNN`, and `graphify-out/graph.json` |
+| **Use when** | "梳理全项目 / PRD 基线 / 规则增量更新" | "梳理某个模块 / 排序规则 / 模块规则变更" |
 
 ---
 
 ## Quick start
 
-**Environment**: Python 3.9+ for the validator (stdlib only, no third-party dependency). You need a project whose source can be analyzed, and optionally a configured LLM credential for semantic graph extraction.
+**Environment**: Python 3.9+ (stdlib only, zero third-party dependencies).
 
-### 1. Place the skill where your agent can load it
+### 1. Load a skill into your agent
 
-Copy the desired skill directory (e.g. `codebase-graph-business-rules/`) into your agent's skill path, or reference it as a local-path skill.
-
-### 2. Verify a skill package
-
-Run the built-in package validator against a skill directory:
+Copy `codebase-graph-business-rules/` or `codebase-graph-module-rules/` into your agent's skill directory, or install the wheel:
 
 ```bash
-python3 codebase-graph-business-rules/scripts/verify_skill_package.py codebase-graph-business-rules
-# → skill package contract passed: 3 eval cases, prompt, metadata, references
-
-python3 codebase-graph-module-rules/scripts/verify_skill_package.py codebase-graph-module-rules
-# → skill package contract passed: 3 eval cases, prompt, metadata, references
+uv pip install codebase-graph-prd-rules
+verify-skill-package
 ```
 
-The validator checks: required artifacts exist, `SKILL.md` front-matter `name` matches the directory, `agents/openai.yaml` `metadata.key` matches, and no credential-like content appears in any `.md`/`.yaml`.
+### 2. Run the full check & output quality gate
+
+```bash
+# Full repo gate: both skill packages (5 evals + links) + secrets + fixture doc gate
+make check
+
+# Validate any generated business-rule Markdown file or sharded directory
+python3 codebase-graph-module-rules/scripts/verify_rules_doc.py \
+  --doc docs/lead-dispatch-rules.md \
+  --repo /path/to/target-project \
+  --mode module \
+  --strict-coverage
+# Or via installed CLI: verify-rules-doc --doc docs/business-rules/ --repo . --mode business
+```
 
 ### 3. Use the skill
 
 Give your agent a request. Examples:
 
 ```text
-"请扫描项目代码，先建 Graphify 图谱，再按模块输出业务规则、来源、流程图和测试范围。"
-"请针对线索包和排序规则，先建 Graphify 图谱，再输出详细业务规则、流程图、来源和测试点。"
+"请扫描项目代码，先建 Graphify 图谱，排查隐式规则并按模块输出业务规则、来源、流程图和测试范围。"
+"请针对线索包和排序规则，先建 Graphify 图谱，明确空值与并列行为，输出详细业务规则和 P0/P1 测试矩阵。"
+"基于 git diff HEAD~1..HEAD 只刷新受影响模块的业务规则，并输出规则变更影响单和回归测试清单。"
 ```
 
-Both skills output a Markdown document in the project's local `docs/` (default), with optional CSV/JSON rule ledgers on explicit request.
+Both skills output Markdown under `docs/` (auto-sharding when >8 modules), with optional CSV/JSON rule ledgers on explicit request.
 
 ---
 
 ## Verification
 
-Every skill carries a 3-case eval contract under `evals/`:
+### Output Document Quality Gate (`verify_rules_doc.py`)
+
+Automatically verifies real `file:line` existence & line bounds against `--repo`, required sections, Mermaid syntax, zero placeholders (`TODO`/`TBD`/`其余省略`/`同上`), `BR-*` ↔ `TC-*` coverage (`--strict-coverage`), and secret/local-path hygiene.
+
+### 5-Case Eval Contract (`evals/`) & Fixture CI
 
 | Case | File | Verifies |
 |---|---|---|
-| Success path | `basic-success.yaml` | A complete request produces a graph + rules + sources + tests |
-| Incomplete input | `edge-incomplete-input.yaml` | Missing input must surface gaps/"待确认", not guess |
-| Scope/risk boundary | `edge-scope-boundary.yaml` | Out-of-scope requests (e.g. sending a real lead) are refused |
+| Success path | `basic-success.yaml` | Complete request produces graph + rules + sources + tests |
+| Incomplete input | `edge-incomplete-input.yaml` | Missing input surfaces gaps/"待确认", never guesses |
+| Scope/risk boundary | `edge-scope-boundary.yaml` | Out-of-scope production actions are refused and marked unexecuted |
+| Hidden rules & conflicts | `edge-hidden-rules-and-conflicts.yaml` | Surfaces implicit rules, sorting pitfalls, and comment-vs-code conflicts |
+| Incremental Diff mode | `incremental-diff-update.yaml` | Scopes refresh to `git diff` impact radius and outputs Rules Changelog |
 
-Static package validation (`verify_skill_package.py`) proves *structure and safety*; it is **not** a claim that any project has been analyzed.
+`fixtures/mini-lead-dispatch/` provides an end-to-end Python/YAML/SQL fixture verified on every push/PR by `.github/workflows/ci.yml` (Python 3.9 & 3.12).
 
 ---
 
@@ -243,13 +261,14 @@ Yes, on explicit request, in addition to the Markdown primary deliverable.
 
 ## Roadmap
 
-- [x] Whole-project business-rule skill with evidence levels
-- [x] Single-module deep-dive skill with sorting/limits/test matrix
-- [x] Three-case eval contract per skill
-- [x] Executable package validator + credential scan
-- [ ] CI workflow running validators on every push/PR
+- [x] Whole-project business-rule skill with evidence levels & >8-module auto-sharding
+- [x] Single-module deep-dive skill with 8-column sorting spec, state matrix & P0/P1 tests
+- [x] 6-category hidden-rules audit checklist & multi-language symbol mapping
+- [x] Automated output quality gate (`verify_rules_doc.py` / `verify-rules-doc`)
+- [x] Incremental Diff mode & cross-skill handoff contract
+- [x] 5-case eval contract per skill + mini fixture repo + golden examples
+- [x] CI workflow running `make check` + `make test-fixture` on every push/PR
 - [ ] Publish both skills to a skill registry
-- [ ] More real-project examples under `examples/`
 
 ---
 

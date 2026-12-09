@@ -26,7 +26,7 @@ PATTERN = re.compile(
 )
 EXTS = {".md", ".yaml", ".yml", ".py", ".html", ".toml"}
 # 跳过扫描正则定义文件本身 + 发布记录（后者本就书写这些模式字样）。
-SKIP_NAMES = {"check_secrets.py", "verify_skill_package.py"}
+SKIP_NAMES = {"check_secrets.py", "verify_skill_package.py", "verify_rules_doc.py"}
 SKIP_FILES = {"RELEASE_CHECKLIST.md"}
 
 

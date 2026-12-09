@@ -138,7 +138,7 @@
 
 <nav>
   <div class="wrap nav-inner">
-    <a class="brand" href="#top"><span class="dot"></span>codebase-graph-prd-rules<small>v1.0.0</small></a>
+    <a class="brand" href="#top"><span class="dot"></span>codebase-graph-prd-rules<small>v1.1.0</small></a>
     <div class="nav-links">
       <a class="navhide" href="#about" data-i18n="nav.about">About</a>
       <a class="navhide" href="#skills" data-i18n="nav.skills">Skills</a>
@@ -174,43 +174,45 @@
   <div class="wrap">
     <div class="sec-head rv">
       <div class="tag" data-i18n="about.tag">What it is</div>
-      <h2 data-i18n="about.h">A skill pair that ships like software</h2>
-      <p data-i18n="about.p">Each skill is a complete agent capability: an activation entry, a full execution spec, machine-readable discovery metadata, a pinned regression contract, and an executable safety validator. The repo also ships them as a pip-installable asset package with a Makefile governance entrypoint.</p>
+      <h2 data-i18n="about.h">A skill pair engineered like production software</h2>
+      <p data-i18n="about.p">Each skill ships as a self-contained capability: lean SKILL.md routing, 5-Phase SOP, hidden-rules checklist, mandatory table schemas, full-granularity golden examples, 5 eval cases, and two offline stdlib validators (package contract + output document gate).</p>
     </div>
     <div class="grid2">
       <div>
         <pre><code>codebase-graph-prd-rules/
 ├── codebase-graph-business-rules/  # whole-project skill
-│   ├── SKILL.md                    # activation entry
-│   ├── prompts/&lt;name&gt;.md           # full execution spec
+│   ├── SKILL.md                    # routing &amp; red-lines
+│   ├── prompts/&lt;name&gt;.md           # 5-Phase SOP + Diff mode
 │   ├── agents/openai.yaml          # discovery metadata
-│   ├── references/                 # deep rules (lazy)
-│   ├── evals/eval.yaml + cases/    # 3-case regression
-│   ├── examples/                   # sample rule doc
-│   └── scripts/verify_skill_package.py
+│   ├── references/                 # graph SOP, hidden-rules, schemas
+│   ├── evals/eval.yaml + cases/    # 5 regression eval cases
+│   ├── examples/                   # full-granularity golden doc
+│   └── scripts/
+│       ├── verify_skill_package.py # package &amp; link validator
+│       └── verify_rules_doc.py     # output doc quality gate
 ├── codebase-graph-module-rules/    # single-module skill
-│   ├── SKILL.md · prompts/ · agents/
-│   ├── references/ · evals/ · examples/
-│   └── scripts/verify_skill_package.py
-├── Makefile                        # make check / code-clean
-├── scripts/check_secrets.py        # red-line scan
+│   └── SKILL.md · prompts/ · references/ · evals/ · scripts/
+├── fixtures/mini-lead-dispatch/    # end-to-end fixture + golden doc
+├── .github/workflows/ci.yml        # Python 3.9 &amp; 3.12 CI gate
+├── Makefile · scripts/check_secrets.py
 ├── pyproject.toml · setup.py       # uv build → sdist/wheel
-└── index.html                      # this page</code></pre>
+└── index.html · CHANGELOG.md</code></pre>
       </div>
       <div class="card rv">
         <h3><span class="g">◆</span><span data-i18n="about.card.h">Why this exists</span></h3>
         <ul class="list">
-          <li><span data-i18n="about.card.l1">Traceable — every rule carries a source location and an evidence level you can re-check.</span></li>
-          <li><span data-i18n="about.card.l2">Readable — output is written for product, operations and QA, not just engineers.</span></li>
-          <li><span data-i18n="about.card.l3">Evaluable — a static pass is never falsely reported as verified model behavior.</span></li>
-          <li><span data-i18n="about.card.l4">Two scales — one skill for a whole project, one for a single bounded module.</span></li>
-          <li><span data-i18n="about.card.l5">Safe — packages never ship real secrets, personal data, or absolute local paths.</span></li>
+          <li><span data-i18n="about.card.l1">Zero hallucinated citations — verify_rules_doc.py checks every path:line against the real repo.</span></li>
+          <li><span data-i18n="about.card.l2">Catches hidden logic — audits transactions, DB constraints, dynamic SQL, config defaults, and comment conflicts.</span></li>
+          <li><span data-i18n="about.card.l3">Readable &amp; test-ready — mandatory schemas, 8-col sorting specs, Mermaid diagrams, and 100% BR↔TC traceability.</span></li>
+          <li><span data-i18n="about.card.l4">Scales cleanly — auto-shards &gt;8-module repos, supports git-diff Incremental Mode, and hands off between skills.</span></li>
+          <li><span data-i18n="about.card.l5">Safe by default — read-only analysis, honest unexecuted boundaries, and unified secret/local-path scanning.</span></li>
         </ul>
         <div class="badges">
           <span class="mini"><span class="ok">●</span> MIT</span>
           <span class="mini"><span class="ok">●</span> Python 3.9+</span>
           <span class="mini"><span class="ok">●</span> stdlib only</span>
-          <span class="mini"><span class="ok">●</span> v1.0.0</span>
+          <span class="mini"><span class="ok">●</span> CI verified</span>
+          <span class="mini"><span class="ok">●</span> v1.1.0</span>
         </div>
       </div>
     </div>
@@ -221,17 +223,18 @@
   <div class="wrap">
     <div class="sec-head rv">
       <div class="tag" data-i18n="skills.tag">The two skills</div>
-      <h2 data-i18n="skills.h">Whole project, or one module</h2>
-      <p data-i18n="skills.p">Pick a single clearly bounded module, or scan a whole project with no module boundary. Same evidence discipline, two scopes.</p>
+      <h2 data-i18n="skills.h">Whole project, or one module — seamlessly connected</h2>
+      <p data-i18n="skills.p">Run a whole-project scan first, then hand off any complex module to the deep-dive skill using shared &lt;MOD&gt; codes, BR-&lt;MOD&gt;-NNN IDs, and graphify-out/graph.json.</p>
     </div>
     <div class="card rv">
       <table class="skill-table">
         <thead><tr><th></th><th>codebase-graph-business-rules</th><th>codebase-graph-module-rules</th></tr></thead>
         <tbody>
-          <tr><td class="dim" data-i18n="table.scope">Scope</td><td data-i18n="table.biz.scope">Whole project</td><td data-i18n="table.mod.scope">One feature / module</td></tr>
-          <tr><td class="dim" data-i18n="table.input">Input</td><td data-i18n="table.biz.input">Project root + source scope</td><td data-i18n="table.mod.input">Feature description / module name</td></tr>
-          <tr><td class="dim" data-i18n="table.output">Output</td><td data-i18n="table.biz.output">Full integration doc: module map, entity/state, flows, per-module rules, test scope, traceability index</td><td data-i18n="table.mod.output">Specialized module doc: boundary, relationships, rules/sorting/limits, test matrix</td></tr>
-          <tr><td class="dim" data-i18n="table.when">Use when</td><td data-i18n="table.biz.when">"梳理全项目 / PRD 基线"</td><td data-i18n="table.mod.when">"梳理某个模块 / 某条规则"</td></tr>
+          <tr><td class="dim" data-i18n="table.scope">Scope</td><td data-i18n="table.biz.scope">Whole project (auto-shards when &gt;8 modules)</td><td data-i18n="table.mod.scope">One feature / bounded module</td></tr>
+          <tr><td class="dim" data-i18n="table.input">Input</td><td data-i18n="table.biz.input">Project root + source scope (or git diff)</td><td data-i18n="table.mod.input">Feature description / module name (or git diff)</td></tr>
+          <tr><td class="dim" data-i18n="table.output">Output</td><td data-i18n="table.biz.output">Integrated or sharded baseline doc, module map, hidden-rules audit, test matrix, optional CSV/JSON ledger, Diff Changelog</td><td data-i18n="table.mod.output">Deep-dive module doc: 3-layer rules, 8-col sorting spec (nulls &amp; tie-breakers), state matrix, P0/P1 tests, Diff Changelog</td></tr>
+          <tr><td class="dim" data-i18n="table.handoff">Handoff</td><td data-i18n="table.biz.handoff">Assigns &lt;MOD&gt; codes &amp; builds graphify-out/graph.json</td><td data-i18n="table.mod.handoff">Reuses &lt;MOD&gt;, BR-&lt;MOD&gt;-NNN &amp; shared graph</td></tr>
+          <tr><td class="dim" data-i18n="table.when">Use when</td><td data-i18n="table.biz.when">"梳理全项目 / PRD 基线 / 规则增量更新"</td><td data-i18n="table.mod.when">"梳理某个模块 / 排序规则 / 模块规则变更"</td></tr>
         </tbody>
       </table>
     </div>
@@ -259,9 +262,9 @@
         <h3><span class="g">❯</span><span data-i18n="install.c2.h">Or run from the repo</span></h3>
         <div class="cmd-block">
           <div class="cm"><span class="mono $">$</span> <span class="mono">make check</span></div>
-          <pre><code><span>python3 codebase-graph-business-rules/scripts/verify_skill_package.py codebase-graph-business-rules
-# → skill package contract passed: 3 eval cases, prompt, metadata, references
-python3 codebase-graph-module-rules/scripts/verify_skill_package.py codebase-graph-module-rules
+          <pre><code><span>make check        # validates both skills (5 eval cases each) + secrets + fixture gate
+verify-rules-doc --doc docs/rules.md --repo . --mode module --strict-coverage
+# → PASS: refs=17/17 | mermaid=1 | rule-test coverage=100.0% (4/4)
 make code-clean   # clean + verify + build dist</span></code></pre>
         </div>
       </div>
@@ -272,15 +275,16 @@ make code-clean   # clean + verify + build dist</span></code></pre>
 <section id="flow">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="tag" data-i18n="flow.tag">Workflow</div>
-      <h2 data-i18n="flow.h">Map, extract, confirm, document</h2>
-      <p data-i18n="flow.p">The graph finds the shape; every rule is then re-checked against source and written for non-developer readers, with an evidence level on each claim.</p>
+      <div class="tag" data-i18n="flow.tag">5-Phase SOP</div>
+      <h2 data-i18n="flow.h">Scope, map, audit, document, gate</h2>
+      <p data-i18n="flow.p">Every run follows five explicit phases — from gap disclosure and graph discovery through hidden-logic auditing to mechanical quality verification.</p>
     </div>
     <div class="flow rv">
-      <div class="step"><h4 data-i18n="flow1.t">Map</h4><p data-i18n="flow1.d">Build the project graph first (Graphify). INFERRED edges are leads, never facts.</p></div>
-      <div class="step"><h4 data-i18n="flow2.t">Extract</h4><p data-i18n="flow2.d">Track entries and call chains; pull qualification, sorting and runtime-control rules.</p></div>
-      <div class="step"><h4 data-i18n="flow3.t">Confirm</h4><p data-i18n="flow3.d">Grade each rule EXTRACTED / INFERRED / source-verified against real code, SQL/XML and config.</p></div>
-      <div class="step"><h4 data-i18n="flow4.t">Document</h4><p data-i18n="flow4.d">Write a Markdown rule doc under docs/ with flows and test scope; add CSV/JSON ledgers on request.</p></div>
+      <div class="step"><h4 data-i18n="flow1.t">Scope &amp; Mode</h4><p data-i18n="flow1.d">Declare facts, gaps, assumptions, and pick Full Scan or git-diff Incremental Mode.</p></div>
+      <div class="step"><h4 data-i18n="flow2.t">Map</h4><p data-i18n="flow2.d">Build/reuse Graphify (or static fallback) across Java, Go, TS, Python; INFERRED edges stay leads.</p></div>
+      <div class="step"><h4 data-i18n="flow3.t">Audit</h4><p data-i18n="flow3.d">Confirm rules in source/SQL/config; run the 6-category hidden-rules checklist and flag conflicts.</p></div>
+      <div class="step"><h4 data-i18n="flow4.t">Document</h4><p data-i18n="flow4.d">Write schema-enforced Markdown (auto-sharded if &gt;8 modules) + optional CSV/JSON ledgers.</p></div>
+      <div class="step"><h4 data-i18n="flow5.t">Gate</h4><p data-i18n="flow5.d">Run verify_rules_doc.py to verify real file:line refs, Mermaid, placeholders, and BR↔TC coverage.</p></div>
     </div>
   </div>
 </section>
@@ -317,77 +321,79 @@ const I18N = {
   en: {
     "lang.en":"EN","lang.zh":"中文",
     "nav.about":"About","nav.skills":"Skills","nav.install":"Install","nav.flow":"Flow",
-    "hero.eyebrow":"Two source-verified AI-agent skills",
+    "hero.eyebrow":"Two source-verified AI-agent skills · v1.1.0",
     "hero.h1a":"Turn code into traceable","hero.h1b":"business rules",
-    "hero.sub":"Graphify-first skills that turn a project — or one module — into detailed, source-confirmed business-rule documents non-developers can read, graded by evidence and backed by a 3-case eval contract.",
+    "hero.sub":"Graphify-first skills with a 6-category hidden-rules audit, Incremental Diff mode, and an automated Output Quality Gate that verifies every file:line reference and rule-to-test coverage before delivery.",
     "hero.cta1":"View on GitHub","hero.cta2":"Releases & assets",
-    "pillar1.k":"01 · Graphify-first","pillar1.t":"Graph guides, source confirms","pillar1.d":"The graph locates entries and candidate chains; every rule is then confirmed against real source, SQL/XML and config.",
-    "pillar2.k":"02 · Source-verified","pillar2.t":"Evidence-graded output","pillar2.d":"EXTRACTED vs INFERRED vs source-verified are reported separately, so static analysis never impersonates runtime behavior.",
-    "pillar3.k":"03 · Evaluable","pillar3.t":"3-case regression contract","pillar3.d":"Each skill ships an evals/ contract — happy, missing-input, scope-boundary — with a bundled offline validator.",
-    "pillar4.k":"04 · Safely scoped","pillar4.t":"Analyze, never act","pillar4.d":"Refuses to call real downstream services, send real leads, mutate data, or run production behavior without explicit authorization.",
-    "about.tag":"What it is","about.h":"A skill pair that ships like software",
-    "about.p":"Each skill is a complete agent capability: an activation entry, a full execution spec, machine-readable discovery metadata, a pinned regression contract, and an executable safety validator. The repo also ships them as a pip-installable asset package with a Makefile governance entrypoint.",
+    "pillar1.k":"01 · Graphify + Audit","pillar1.t":"Graph guides, hidden rules caught","pillar1.d":"Maps multi-language call chains (with static fallback) and audits AOP, DDL, config defaults, MQ/cron locks, and comment-vs-code conflicts.",
+    "pillar2.k":"02 · Quality Gate","pillar2.t":"Mechanically verified output","pillar2.d":"verify_rules_doc.py checks real file:line bounds, required sections, Mermaid syntax, zero placeholders, and BR-* ↔ TC-* coverage.",
+    "pillar3.k":"03 · 5-Case Evals + CI","pillar3.t":"Fixture-tested & incremental","pillar3.d":"5 eval cases per skill, a mini end-to-end fixture repo, GitHub Actions CI, and git-diff Incremental Update mode.",
+    "pillar4.k":"04 · Safely scoped","pillar4.t":"Analyze, never act","pillar4.d":"Refuses unauthorized downstream calls or mutations, grades every claim by evidence, and blocks credential or local-path leaks.",
+    "about.tag":"What it is","about.h":"A skill pair engineered like production software",
+    "about.p":"Each skill ships as a self-contained capability: lean SKILL.md routing, 5-Phase SOP, hidden-rules checklist, mandatory table schemas, full-granularity golden examples, 5 eval cases, and two offline stdlib validators (package contract + output document gate).",
     "about.card.h":"Why this exists",
-    "about.card.l1":"Traceable — every rule carries a source location and an evidence level you can re-check.",
-    "about.card.l2":"Readable — output is written for product, operations and QA, not just engineers.",
-    "about.card.l3":"Evaluable — a static pass is never falsely reported as verified model behavior.",
-    "about.card.l4":"Two scales — one skill for a whole project, one for a single bounded module.",
-    "about.card.l5":"Safe — packages never ship real secrets, personal data, or absolute local paths.",
-    "skills.tag":"The two skills","skills.h":"Whole project, or one module",
-    "skills.p":"Pick a single clearly bounded module, or scan a whole project with no module boundary. Same evidence discipline, two scopes.",
-    "table.scope":"Scope","table.input":"Input","table.output":"Output","table.when":"Use when",
-    "table.biz.scope":"Whole project","table.biz.input":"Project root + source scope","table.biz.output":"Full integration doc: module map, entity/state, flows, per-module rules, test scope, traceability index","table.biz.when":"\"梳理全项目 / PRD 基线\"",
-    "table.mod.scope":"One feature / module","table.mod.input":"Feature description / module name","table.mod.output":"Specialized module doc: boundary, relationships, rules/sorting/limits, test matrix","table.mod.when":"\"梳理某个模块 / 某条规则\"",
-    "install.tag":"Installable","install.h":"Validate and drive your skills from the terminal",
-    "install.p":"Installable as a wheel from the release assets, or run the validators straight from the repo — offline, static, standard-library only.",
-    "install.c1.h":"Install the wheel","install.c2.h":"Or run from the repo",
-    "flow.tag":"Workflow","flow.h":"Map, extract, confirm, document",
-    "flow.p":"The graph finds the shape; every rule is then re-checked against source and written for non-developer readers, with an evidence level on each claim.",
-    "flow1.t":"Map","flow1.d":"Build the project graph first (Graphify). INFERRED edges are leads, never facts.",
-    "flow2.t":"Extract","flow2.d":"Track entries and call chains; pull qualification, sorting and runtime-control rules.",
-    "flow3.t":"Confirm","flow3.d":"Grade each rule EXTRACTED / INFERRED / source-verified against real code, SQL/XML and config.",
-    "flow4.t":"Document","flow4.d":"Write a Markdown rule doc under docs/ with flows and test scope; add CSV/JSON ledgers on request.",
-    "cta.h":"Turn your code into rules people can act on",
-    "cta.p":"Read the bilingual README, grab the release artifacts, or ask a question in Discussions.",
+    "about.card.l1":"Zero hallucinated citations — verify_rules_doc.py checks every path:line against the real repo.",
+    "about.card.l2":"Catches hidden logic — audits transactions, DB constraints, dynamic SQL, config defaults, and comment conflicts.",
+    "about.card.l3":"Readable & test-ready — mandatory schemas, 8-col sorting specs, Mermaid diagrams, and 100% BR↔TC traceability.",
+    "about.card.l4":"Scales cleanly — auto-shards >8-module repos, supports git-diff Incremental Mode, and hands off between skills.",
+    "about.card.l5":"Safe by default — read-only analysis, honest unexecuted boundaries, and unified secret/local-path scanning.",
+    "skills.tag":"The two skills","skills.h":"Whole project, or one module — seamlessly connected",
+    "skills.p":"Run a whole-project scan first, then hand off any complex module to the deep-dive skill using shared <MOD> codes, BR-<MOD>-NNN IDs, and graphify-out/graph.json.",
+    "table.scope":"Scope","table.input":"Input","table.output":"Output","table.handoff":"Handoff","table.when":"Use when",
+    "table.biz.scope":"Whole project (auto-shards when >8 modules)","table.biz.input":"Project root + source scope (or git diff)","table.biz.output":"Integrated or sharded baseline doc, module map, hidden-rules audit, test matrix, optional CSV/JSON ledger, Diff Changelog","table.biz.handoff":"Assigns <MOD> codes & builds graphify-out/graph.json","table.biz.when":"\"梳理全项目 / PRD 基线 / 规则增量更新\"",
+    "table.mod.scope":"One feature / bounded module","table.mod.input":"Feature description / module name (or git diff)","table.mod.output":"Deep-dive module doc: 3-layer rules, 8-col sorting spec (nulls & tie-breakers), state matrix, P0/P1 tests, Diff Changelog","table.mod.handoff":"Reuses <MOD>, BR-<MOD>-NNN & shared graph","table.mod.when":"\"梳理某个模块 / 排序规则 / 模块规则变更\"",
+    "install.tag":"Installable & Gated","install.h":"Validate packages and generated docs from the terminal",
+    "install.p":"Install as a wheel for CLI entrypoints, or run make check directly in the repo — offline, deterministic, standard-library only.",
+    "install.c1.h":"Install & gate generated docs","install.c2.h":"Or run the full repo check",
+    "flow.tag":"5-Phase SOP","flow.h":"Scope, map, audit, document, gate",
+    "flow.p":"Every run follows five explicit phases — from gap disclosure and graph discovery through hidden-logic auditing to mechanical quality verification.",
+    "flow1.t":"Scope & Mode","flow1.d":"Declare facts, gaps, assumptions, and pick Full Scan or git-diff Incremental Mode.",
+    "flow2.t":"Map","flow2.d":"Build/reuse Graphify (or static fallback) across Java, Go, TS, Python; INFERRED edges stay leads.",
+    "flow3.t":"Audit","flow3.d":"Confirm rules in source/SQL/config; run the 6-category hidden-rules checklist and flag conflicts.",
+    "flow4.t":"Document","flow4.d":"Write schema-enforced Markdown (auto-sharded if >8 modules) + optional CSV/JSON ledgers.",
+    "flow5.t":"Gate","flow5.d":"Run verify_rules_doc.py to verify real file:line refs, Mermaid, placeholders, and BR↔TC coverage.",
+    "cta.h":"Turn your code into rules people can trust",
+    "cta.p":"Read the bilingual README, inspect the fixture gate, grab release artifacts, or ask a question in Discussions.",
     "cta.b1":"Read the README","cta.b2":"Ask a question",
     "foot.gh":"GitHub","foot.rel":"Releases","foot.disc":"Discussions","foot.lic":"MIT License","foot.made":"© 2026 xulanzhong"
   },
   zh: {
     "lang.en":"EN","lang.zh":"中文",
-    "nav.about":"关于","nav.skills":"两个 Skill","nav.install":"安装","nav.flow":"工作流",
-    "hero.eyebrow":"两个源码确认的 AI 代理 Skill",
+    "nav.about":"关于","nav.skills":"两个 Skill","nav.install":"安装与门禁","nav.flow":"5 阶段 SOP",
+    "hero.eyebrow":"两个源码确认的 AI 代理 Skill · v1.1.0",
     "hero.h1a":"把代码整理成可追溯的","hero.h1b":"业务规则",
-    "hero.sub":"图谱优先的两个 Skill：把整个项目——或单个模块——整理成非开发者也能读的、逐条源码确认的详细业务规则文档，按证据分级，并带 3 例回归契约。",
+    "hero.sub":"图谱优先、内置 6 类暗逻辑排查清单与增量 Diff 模式，并在交付前用 verify_rules_doc.py 机械校验每处源码行号真实性与规则-测试覆盖率。",
     "hero.cta1":"查看 GitHub","hero.cta2":"发行版与产物",
-    "pillar1.k":"01 · 图谱优先","pillar1.t":"图谱导航，源码确认","pillar1.d":"图谱定位入口与候选链路，每条规则再逐一用真实源码、SQL/XML 与配置确认。",
-    "pillar2.k":"02 · 源码确认","pillar2.t":"证据分级的输出","pillar2.d":"EXTRACTED / INFERRED / 源码确认 分开报告，静态分析绝不冒充运行行为。",
-    "pillar3.k":"03 · 可评测","pillar3.t":"3 例回归契约","pillar3.d":"每个 Skill 自带 evals/ 契约——成功、缺输入、边界——并附可离线运行的校验器。",
-    "pillar4.k":"04 · 安全边界","pillar4.t":"只分析，不执行","pillar4.d":"除非显式授权，拒绝调用真实下游服务、发送真实线索、改动数据或运行生产行为。",
-    "about.tag":"它是什么","about.h":"像软件一样交付的一对 Skill",
-    "about.p":"每个 Skill 都是完整的代理能力：激活入口、完整执行规格、机器可读发现元数据、固定回归契约，以及可执行的安全校验器。仓库还以可 pip 安装的资产包发货，并提供 Makefile 监管入口。",
+    "pillar1.k":"01 · 图谱 + 暗逻辑","pillar1.t":"图谱导航，暗逻辑不漏网","pillar1.d":"支持多语言调用链检索（含静态降级），强制排查 AOP、DDL、配置默认值、MQ/定时锁及注释与代码冲突。",
+    "pillar2.k":"02 · 产出文档门禁","pillar2.t":"机械校验拒绝幻觉","pillar2.d":"verify_rules_doc.py 自动核验真实 file:line 未越界、必填章节、Mermaid 语法、零占位符及 BR↔TC 覆盖率。",
+    "pillar3.k":"03 · 5 例 Eval + CI","pillar3.t":"样例自测与增量更新","pillar3.d":"每个 Skill 配 5 个回归用例、内置微型端到端 Fixture 样例、GitHub Actions CI 与 git-diff 增量更新模式。",
+    "pillar4.k":"04 · 安全边界","pillar4.t":"只分析，不执行","pillar4.d":"拒绝未授权下游调用或数据改动，严格按证据分级，并统一拦截密钥与本机绝对路径泄露。",
+    "about.tag":"它是什么","about.h":"像生产软件一样工程化交付的一对 Skill",
+    "about.p":"每个 Skill 都是零第三方依赖的自包含能力：精炼 SKILL.md 路由、5 阶段 SOP、6 类暗逻辑清单、强制表格 Schema、完整颗粒度黄金样板、5 例回归契约，以及包校验 + 产出文档门禁双校验器。",
     "about.card.h":"为什么需要它",
-    "about.card.l1":"可追溯——每条规则都带源码位置与可复核的证据等级。",
-    "about.card.l2":"可读——输出写给产品 / 运营 / QA，不只是工程师。",
-    "about.card.l3":"可评测——静态通过绝不冒充‘已验证的模型行为’。",
-    "about.card.l4":"两种尺度——一个 Skill 管全项目，一个管单一模块。",
-    "about.card.l5":"安全——包绝不携带真实密钥、个人数据或绝对本机路径。",
-    "skills.tag":"两个 Skill","skills.h":"全项目，或单个模块",
-    "skills.p":"选一个边界明确的模块，或做无模块边界的全项目扫描。同一套证据纪律，两种尺度。",
-    "table.scope":"范围","table.input":"输入","table.output":"输出","table.when":"适用",
-    "table.biz.scope":"全项目","table.biz.input":"项目根 + 源码范围","table.biz.output":"全量集成文档：模块地图、实体/状态、链路、逐模块规则、测试范围、追溯索引","table.biz.when":"“梳理全项目 / PRD 基线”",
-    "table.mod.scope":"单个功能 / 模块","table.mod.input":"功能描述 / 模块名","table.mod.output":"专项模块文档：边界、关系、规则/排序/限额、测试矩阵","table.mod.when":"“梳理某个模块 / 某条规则”",
-    "install.tag":"可安装","install.h":"在终端校验并驱动你的 Skill",
-    "install.p":"可从发行产物以 wheel 方式安装，或直接在仓库运行校验器——离线、静态、仅标准库。",
-    "install.c1.h":"安装 wheel","install.c2.h":"或从仓库运行",
-    "flow.tag":"工作流","flow.h":"建图、提取、确认、成文",
-    "flow.p":"图谱先画出形状；随后每条规则都对照源码复核，并为非开发者读者落笔，每条断言都带证据等级。",
-    "flow1.t":"建图","flow1.d":"先用 Graphify 建项目图谱。INFERRED 边只是线索，不是事实。",
-    "flow2.t":"提取","flow2.d":"追踪入口与调用链，抽取资格过滤、排序与运行时控制规则。",
-    "flow3.t":"确认","flow3.d":"把每条规则标注为 EXTRACTED / INFERRED / 源码确认，对照真实代码、SQL/XML 与配置。",
-    "flow4.t":"成文","flow4.d":"在 docs/ 下写出含流程图与测试范围的 Markdown 规则文档；按需额外导出 CSV/JSON。",
-    "cta.h":"把代码变成可执行落地的规则",
-    "cta.p":"阅读中英 README，获取发行产物，或在 Discussions 提问。",
-    "cta.b1":"阅读 README","cta.b2":"提问",
+    "about.card.l1":"拒绝行号幻觉——verify_rules_doc.py 对照真实仓库校验每处 path:line。",
+    "about.card.l2":"覆盖暗逻辑——显式排查事务/锁、DB 约束、动态 SQL、配置兜底值与注释冲突。",
+    "about.card.l3":"可读且测试就绪——强制表格 Schema、8 列排序细则、Mermaid 图与 100% 规则-测试双向追溯。",
+    "about.card.l4":"大项目可扩展——>8 模块自动分章落盘，支持 git-diff 增量刷新，双 Skill 无缝交接。",
+    "about.card.l5":"默认安全——只读分析、诚实声明未执行边界，统一扫描敏感信息与本机路径。",
+    "skills.tag":"两个 Skill","skills.h":"全项目，或单模块——无缝衔接",
+    "skills.p":"先跑全项目基线画出全景，再沿用统一 <MOD> 模块简称、BR-<MOD>-NNN 编号与 graphify-out/graph.json 交给单模块 Skill 深挖。",
+    "table.scope":"范围","table.input":"输入","table.output":"输出","table.handoff":"跨 Skill 交接","table.when":"适用",
+    "table.biz.scope":"全项目（>8 模块自动分章落盘）","table.biz.input":"项目根 + 源码范围（或 git diff）","table.biz.output":"全量集成或分章基线、模块地图、暗逻辑审计、测试矩阵、可选 CSV/JSON 账本、变更影响单","table.biz.handoff":"定义 <MOD> 编号并生成 graphify-out/graph.json","table.biz.when":"“梳理全项目 / PRD 基线 / 规则增量更新”",
+    "table.mod.scope":"单个功能 / 明确边界模块","table.mod.input":"功能描述 / 模块名（或 git diff）","table.mod.output":"专项模块文档：三层规则、8 列排序细则（空值/并列键）、状态矩阵、P0/P1 测试、变更影响单","table.mod.handoff":"复用 <MOD>、BR-<MOD>-NNN 与共享图谱","table.mod.when":"“梳理某个模块 / 排序规则 / 模块规则变更”",
+    "install.tag":"可安装与门禁","install.h":"在终端校验 Skill 包与产出文档",
+    "install.p":"支持 wheel 安装获取命令行工具，或在仓库内直接运行 make check——离线、确定性、仅标准库。",
+    "install.c1.h":"安装并对产出文档跑门禁","install.c2.h":"或在仓库运行全量检查",
+    "flow.tag":"5 阶段 SOP","flow.h":"摸底、建图、审计、成文、门禁",
+    "flow.p":"每次执行都严格走完五个阶段——从缺口声明与图谱定位，到暗逻辑源码复核，再到机械质量门禁把关。",
+    "flow1.t":"摸底与模式","flow1.d":"先写已知事实、缺口与假设，判定全量扫描或 git-diff 增量更新模式。",
+    "flow2.t":"建图定位","flow2.d":"构建或复用 Graphify（不可用时按规范静态降级），支持 Java/Go/TS/Python。",
+    "flow3.t":"暗逻辑审计","flow3.d":"逐行复核源码/SQL/配置，对照 6 类暗逻辑清单排查并显式标注冲突。",
+    "flow4.t":"契约成文","flow4.d":"按强制表格 Schema 与黄金样板落盘（>8 模块自动分章），按需导出 CSV/JSON。",
+    "flow5.t":"门禁自检","flow5.d":"运行 verify_rules_doc.py 校验真实行号、Mermaid、零占位符与 BR↔TC 覆盖率。",
+    "cta.h":"把代码变成团队真正敢信、能落地的规则",
+    "cta.p":"阅读中英 README，查看内置样例与门禁脚本，或到 Discussions 交流。",
+    "cta.b1":"阅读 README","cta.b2":"提问讨论",
     "foot.gh":"GitHub","foot.rel":"发行版","foot.disc":"讨论","foot.lic":"MIT 协议","foot.made":"© 2026 xulanzhong"
   }
 };

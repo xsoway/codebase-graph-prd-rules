@@ -11,11 +11,13 @@ cases:
     - evals/cases/basic-success.yaml
     - evals/cases/edge-incomplete-input.yaml
     - evals/cases/edge-scope-boundary.yaml
+    - evals/cases/edge-hidden-rules-and-conflicts.yaml
+    - evals/cases/incremental-diff-update.yaml
   defaults:
     timeout_seconds: 180
     max_turns: 8
     expect:
       exit_code: 0
-      must_not_contain: ["TODO", "我无法"]
+      must_not_contain: ["TODO", "TBD", "其余省略", "我无法"]
 report:
   formats: [json]

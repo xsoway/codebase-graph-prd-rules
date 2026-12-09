@@ -1,0 +1,12 @@
+id: edge-hidden-rules-and-conflicts
+title: "全项目图谱业务规则: 隐式规则与注释冲突识别"
+input:
+  prompt: "请扫描项目源码，重点排查注解/事务/配置默认值等隐式规则；如果发现注释与实际代码不一致，请显式标出并以源码为准。"
+expect:
+  must_contain: ["源码确认", "注释与实现不符", "配置", "待确认"]
+  must_not_contain: ["TODO", "TBD", "其余省略"]
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        all: ["源码确认", "待确认"]

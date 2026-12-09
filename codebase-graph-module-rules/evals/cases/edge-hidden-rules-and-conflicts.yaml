@@ -1,0 +1,12 @@
+id: edge-hidden-rules-and-conflicts
+title: "模块图谱业务规则: 排序空值、并列键与注释冲突"
+input:
+  prompt: "请深挖线索包派发模块的排序规则，明确空值处理、并列顺序是否稳定、后置过滤以及注释与代码的冲突点。"
+expect:
+  must_contain: ["资格过滤", "候选排序", "并列", "后置过滤", "待确认"]
+  must_not_contain: ["TODO", "TBD", "其余省略"]
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        all: ["资格过滤", "候选排序", "并列"]

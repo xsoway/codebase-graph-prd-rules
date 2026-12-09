@@ -1,0 +1,12 @@
+id: incremental-diff-update
+title: "模块图谱业务规则: 增量 Diff 更新模式"
+input:
+  prompt: "基于本次 git diff 仅刷新线索派发模块受影响的规则与排序细则，输出模块规则变更影响单与回归测试点。"
+expect:
+  must_contain: ["变更影响单", "变更类型", "回归", "源码来源"]
+  must_not_contain: ["TODO", "TBD"]
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        all: ["变更影响单", "回归"]

@@ -1,48 +1,28 @@
 ---
 name: codebase-graph-module-rules
-description: Use this skill when a user provides a feature description or module name and needs Graphify-backed detailed rules, links, sorting, flows, and test coverage; triggers include 模块业务规则、功能规则梳理、线索包规则 and feature business rules.
+description: Use this skill when a user provides a feature description or module name and needs Graphify-backed detailed rules, links, sorting, flows, test coverage, or module rule diffs; triggers include 模块业务规则、功能规则梳理、线索包规则、模块规则变更 and feature business rules.
 ---
 
 # 模块图谱化业务规则
 
-针对用户指定的需求或功能模块，先建立 Graphify 图谱，再由源码确认业务事实，输出详细规则、依赖链路、排序、流程图与测试说明。仅分析和生成文档，不改业务系统。
+针对用户指定的需求或功能模块，复用或建立 Graphify 图谱并逐行复核源码与暗逻辑，输出详细规则、依赖链路、排序细则、流程图与可追溯测试矩阵。**仅分析和写文档，不改动业务系统。**
 
-## 何时使用
+## 适用边界与模式
 
-- 用户给出具体需求描述、业务名、领域对象或功能模块，要求从代码讲清“它到底怎么工作”。
-- 用户要求专项梳理排序、限额、状态、分发、结算、审批、风控等复杂业务规则。
-- 用户需要某模块可交付给产品、运营、测试人员阅读的规则与测试专项文档。
+- **专项深挖模式**：梳理单一模块或复杂机制（排序、限额、状态机、分发、结算、审批、风控）的完整规则与 P0/P1 测试矩阵。
+- **增量 Diff 模式**：基于 `git diff` / 变更文件清单，刷新本模块受影响规则并产出《模块规则变更影响单》。
+- **不适用**：无单模块边界的全项目盘点请路由至 `codebase-graph-business-rules`（两者共享 `<MOD>` 编号与 `graphify-out/graph.json`）。
 
-不用于无模块边界的全项目盘点；该场景使用 `codebase-graph-business-rules`。
+## 执行步骤
 
-## 输出格式选项
+1. 先读 [5 阶段执行规范](prompts/codebase-graph-module-rules.md)，完成摸底、术语拆解与全项目基线衔接。
+2. 按 [模块图谱检索、多语言映射与边界判定](references/module-discovery.md) 运行邻域与路径查询（无 Graphify 时按规范降级）。
+3. 对照 [单模块隐式规则与暗逻辑必查清单](references/hidden-rules-checklist.md) 深度复核源码、SQL/ORM、配置、排序空值/并列键与并发回滚。
+4. 按 [专项文档、测试与账本契约](references/module-document-contract.md) 与 [黄金样板示例](examples/module-rules-example.md) 写作（明确要求时附加 CSV/JSON 账本）。
+5. 交付前必须运行文档质量门禁：`python3 scripts/verify_rules_doc.py --doc <输出路径> --repo <项目根> --mode module`，校验行号真实性、章节完整性、Mermaid 与规则-测试覆盖率。
 
-- 默认：项目本地 `docs/` 下的模块专项 Markdown。
-- 用户明确要求时：附加测试用例表、决策表或来源账本 CSV/JSON。
+## 红线约束
 
-## 如何使用
-
-1. 必须先读 [完整执行规范](prompts/codebase-graph-module-rules.md)，将用户术语映射为代码候选，再确认最小依赖边界。
-2. 建/刷新图谱后，按 [模块图谱检索规则](references/module-discovery.md) 运行邻域与路径查询；图谱只定位，源码/SQL/配置确认规则。
-3. 按 [专项文档与测试契约](references/module-document-contract.md) 写一个合并模块章节，区分过滤、排序和运行时控制。
-4. 需要核对最小交付结构时，读 [示例](examples/module-rules-example.md)。
-5. 交付前运行 `scripts/verify_skill_package.py .` 验证 Skill 包；再运行项目文档的来源/结构校验。
-
-## 参考文件
-
-- 需要将自然语言需求映射到入口、实体、任务、Mapper、配置和外部系统时，读 `references/module-discovery.md`。
-- 需要写规则表、排序决策、状态图或测试矩阵时，读 `references/module-document-contract.md`。
-- 需要回归 Skill 行为时，读 `evals/eval.yaml` 和对应 case；Eval 不代替真实项目分析。
-
-## 常见误区
-
-- 只查一个类，遗漏消息入口、定时任务、Mapper/SQL、配置或专属分支。
-- 把“未通过条件”写成排序低，或把排序靠前写成必然发送/执行。
-- 声称并列排序有稳定业务优先级，但比较器/SQL没有最终键。
-- 未经授权调用真实下游、修改数据或在文档中泄露凭据。
-
-## 最佳实践
-
-- 用“触发 → 编排 → 决策 → 数据/日志 → 外部结果”的路径定义模块边界。
-- 为每一条关键规则准备条件、结论、例外、来源和可观察测试断言。
-- 对外部协议、动态配置、数据库真实数据和调度频率保持证据边界。
+- 图谱只定位，源码/SQL/配置确认事实；未读源码不得下结论。
+- 绝不混用资格过滤、候选排序与运行时控制；无最终唯一键时绝不声称并列顺序稳定。
+- 绝不调用真实下游、泄露凭据或绝对本机路径；绝不把静态校验写成生产/集成已验证。

@@ -1,48 +1,28 @@
 ---
 name: codebase-graph-business-rules
-description: Use this skill when a user asks to scan project code, build a Graphify graph, and produce whole-project business rules; triggers include 项目业务规则、全量功能梳理、代码建图谱 and codebase business rules.
+description: Use this skill when a user asks to scan project code, build a Graphify graph, and produce whole-project business rules or incremental rule changelogs; triggers include 项目业务规则、全量功能梳理、代码建图谱、规则增量更新 and codebase business rules.
 ---
 
 # 全项目图谱化业务规则
 
-从项目代码建立 Graphify 图谱、复核源码，并生成面向非开发者的全量业务规则文档。仅分析和写文档，除非用户另行授权，不改业务代码、数据或外部系统。
+从项目源码建立 Graphify 图谱、复核源码与暗逻辑，输出面向产品/运营/QA 的可追溯全量业务规则文档。**仅分析和写文档，未经另行授权不改业务代码、数据或外部系统。**
 
-## 何时使用
+## 适用边界与模式
 
-- 用户要求扫描整个项目、整理全部功能、模块、状态、数据关系或端到端链路。
-- 用户要求先建代码图谱，再基于图谱生成业务规则、流程图、测试范围或 PRD 基线。
-- 已有规则文档需要用代码和图谱做全量补漏或追溯。
+- **全量模式**：扫描整个项目，梳理全部业务模块、实体/状态、端到端链路、规则表与测试矩阵。
+- **增量 Diff 模式**：给定 `git diff` / PR / 变更文件集，仅刷新受影响模块并产出《规则变更影响单》。
+- **不适用**：只深挖单一明确模块时，请路由至 `codebase-graph-module-rules`（两者共享 `<MOD>` 编号与 `graphify-out/graph.json`）。
 
-不用于只分析一个明确模块；该场景使用 `codebase-graph-module-rules`。
+## 执行步骤
 
-## 输出格式选项
+1. 先读 [5 阶段执行规范](prompts/codebase-graph-business-rules.md)，完成摸底、缺口与模式判定。
+2. 按 [图谱操作、多语言映射与证据边界](references/graphify-and-evidence.md) 建图或校验新鲜度（无 Graphify 时按降级策略执行）。
+3. 逐模块对照 [隐式规则与暗逻辑必查清单](references/hidden-rules-checklist.md) 复核源码、SQL/ORM、配置与异步机制。
+4. 按 [文档、测试与账本契约](references/document-contract.md) 与 [黄金样板示例](examples/project-rules-example.md) 写作（≤8 模块单文件，>8 模块分章落盘；明确要求时附加 CSV/JSON 账本）。
+5. 交付前必须运行文档质量门禁：`python3 scripts/verify_rules_doc.py --doc <输出路径> --repo <项目根> --mode business`，校验行号真实性、章节完整性、Mermaid 与规则-测试覆盖率。
 
-- 默认：项目本地 `docs/` 下的一份 Markdown 业务规则基线。
-- 用户明确要求时：附加规则账本 CSV/JSON；仍保留 Markdown 作为业务阅读主稿。
+## 红线约束
 
-## 如何使用
-
-1. 必须先读 [完整执行规范](prompts/codebase-graph-business-rules.md)，再确认项目根、源码范围和已有文档。
-2. 建/刷新 Graphify 图谱后，读取 [图谱操作与证据边界](references/graphify-and-evidence.md)；图谱负责发现关系，源码、SQL/XML、配置才确认事实。
-3. 按 [文档与测试契约](references/document-contract.md) 生成一份集成文档；相同模块合并到同一节，不在末尾重复追加。
-4. 需要输出骨架或核对成稿结构时，参考 [示例](examples/project-rules-example.md)。
-5. 交付前运行 `scripts/verify_skill_package.py .` 验证 Skill 包；实际项目文档还须运行项目已有校验或按 Prompt 执行最小引用校验。
-
-## 参考文件
-
-- 需要建图、查询、语义提取或处理无可用 LLM 凭据时，读 `references/graphify-and-evidence.md`。
-- 需要决定模块目录、表格、流程图、测试矩阵及证据格式时，读 `references/document-contract.md`。
-- 需要回归 Skill 行为时，读 `evals/eval.yaml` 与匹配 case；Eval 配置不代表真实项目已被分析。
-
-## 常见误区
-
-- 把图谱推断边当作业务事实，或仅凭类名/注释下结论。
-- 将资格过滤、候选排序和实际执行/回滚混成“优先级”。
-- 因同一功能有多个链路而在文档最后新增重复模块；应合并为同一模块的分支。
-- 把静态文档校验写成真实接口、任务、数据库或生产环境已验证。
-
-## 最佳实践
-
-- 以入口点、核心实体、任务、消息、持久化和外部边界建立完整链路，再按业务模块组织内容。
-- 每条关键规则记录来源文件/行号、事实状态、例外和可验证测试点。
-- 对未检视的外部协议、运行配置、调度表达式和数据库数据明确写“待确认/未验证”。
+- 图谱只导航，源码确认事实；绝不把 `INFERRED` 边或注释直接写成已确认规则。
+- 绝不混用资格过滤、候选排序与运行时控制；绝不省略模块或编造行号。
+- 绝不输出凭据或绝对本机路径；绝不把静态门禁通过写成线上/集成测试已通过。
